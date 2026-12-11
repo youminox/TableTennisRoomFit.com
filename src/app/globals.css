@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+/* ===== TableTennisRoomFit.com — Adapted from prunex1.com 60fps Engine ===== */
+:root {
+  --court-navy: #0b1624;
+  --court-slate: #13263d;
+  --table-blue: #0284c7;
+  --table-blue-deep: #0369a1;
+  --rally-emerald: #10b981;
+  --ball-amber: #f59e0b;
+  --ball-orange: #ea580c;
+  --paper: #f7f8fa;
+  --ink: #0f1b2b;
+  --muted: #4b5e73;
+  --line: #d6dfe8;
+  --display: var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --wrap: 1220px;
+}
+
+@theme inline {
+  --font-display: var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-left: clamp(16px, 4vw, 32px);
+    padding-right: clamp(16px, 4vw, 32px);
+  }
+  :focus-visible {
+    outline: 3px solid var(--rally-emerald);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  /* Hero Aurora + Architectural Blueprint Grid */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(155deg, #07101c 0%, #0b1624 48%, #13263d 100%);
+  }
+  .hero-aurora {
+    position: absolute;
+    inset: -25% -15%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(45% 40% at 20% 25%, rgba(2, 132, 199, 0.34), transparent 70%),
+      radial-gradient(40% 42% at 82% 20%, rgba(16, 185, 129, 0.24), transparent 70%),
+      radial-gradient(38% 36% at 55% 85%, rgba(245, 158, 11, 0.16), transparent 70%);
+    animation: auroraFloat 14s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes auroraFloat {
+    0% {
+      transform: translate3d(-1.5%, -1%, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(1.5%, 1.5%, 0) scale(1.04);
+    }
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  }
+
+  /* Buttons (GPU-accelerated prunex1.com effects) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--display);
+    font-weight: 700;
+    padding: 0.85rem 1.45rem;
+    border-radius: 999px;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--table-blue) 0%, var(--table-blue-deep) 100%);
+    box-shadow: 0 12px 28px -12px rgba(2, 132, 199, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 18px 34px -12px rgba(2, 132, 199, 0.9);
+  }
+  .btn-amber {
+    color: #0b1624;
+    background: linear-gradient(135deg, #fcd34d 0%, var(--ball-amber) 100%);
+    box-shadow: 0 12px 26px -12px rgba(245, 158, 11, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .btn-emerald {
+    color: #052e22;
+    background: linear-gradient(135deg, #34d399 0%, var(--rally-emerald) 100%);
+    box-shadow: 0 12px 26px -12px rgba(16, 185, 129, 0.75);
+  }
+  .btn-ghost {
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    background: #fff;
+  }
+  .btn-ghost:hover {
+    border-color: var(--table-blue);
+    color: var(--table-blue-deep);
+    background: #f0f9ff;
+  }
+  [data-magnetic] {
+    will-change: transform;
+  }
+
+  /* Animated gleam across primary CTAs */
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 48%, transparent 66%);
+    transform: translateX(-120%);
+    animation: shineSweep 3.8s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+  }
+  @keyframes shineSweep {
+    0%,
+    55% {
+      transform: translateX(-120%);
+    }
+    85%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+
+  /* Eyebrow & Gradient Accent */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--table-blue-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--rally-emerald), var(--table-blue));
+    transform: skewX(-24deg);
+  }
+  .text-gradient {
+    background: linear-gradient(115deg, #38bdf8 0%, #34d399 52%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Spotlight Cards (60fps radial cursor highlight from prunex1.com) */
+  .card {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 22px 44px -26px rgba(11, 22, 36, 0.35);
+  }
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(2, 132, 199, 0.12),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .spot:hover::before {
+    opacity: 1;
+  }
+
+  /* Scroll Reveal Animations (GPU transform + opacity only) */
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  [data-reveal-delay="1"] { transition-delay: 80ms; }
+  [data-reveal-delay="2"] { transition-delay: 160ms; }
+  [data-reveal-delay="3"] { transition-delay: 240ms; }
+
+  .split .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .split .word > span {
+    display: inline-block;
+    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.55s ease;
+    transition-delay: var(--d, 0ms);
+  }
+  .split.is-in .word > span {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+
+  /* Dual Counter-Scrolling Marquee Ribbon (prunex1.com) */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    gap: 2.25rem;
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2.25rem;
+    animation: marqueeScroll 36s linear infinite;
+    will-change: transform;
+  }
+  .marquee.reverse .marquee-track {
+    animation-direction: reverse;
+    animation-duration: 42s;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marqueeScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(calc(-100% - 2.25rem), 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora,
+  .marquee-track,
+  .shine::after {
+    animation: none !important;
+  }
+  [data-reveal],
+  .split .word > span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
