@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CLUSTERS, LEGAL_OWNER, SITE_DOMAIN, SITE_NAME } from "@/lib/site";
+import { CLUSTERS, SITE_DOMAIN, SITE_NAME } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -87,12 +87,14 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} {SITE_DOMAIN}. Owned and operated by{" "}
-            <strong className="text-slate-200">{LEGAL_OWNER.name}</strong> ({LEGAL_OWNER.address} ·{" "}
-            <a href={`mailto:${LEGAL_OWNER.email}`} className="underline hover:text-white">
-              {LEGAL_OWNER.email}
-            </a>
-            ).
+            © {new Date().getFullYear()} {SITE_DOMAIN}. This website is owned by{" "}
+            <Link
+              href="/carlos-eden-lingan-borja/"
+              className="font-semibold text-slate-200 underline underline-offset-2 transition-colors hover:text-[#38bdf8]"
+            >
+              CARLOS EDEN LINGAN BORJA
+            </Link>
+            .
           </p>
           <p>ITTF 9&apos;×5&apos; Regulation &amp; Compact Clearance Blueprints</p>
         </div>

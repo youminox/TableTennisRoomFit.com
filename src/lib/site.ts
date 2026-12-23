@@ -12,7 +12,7 @@ export const HUB_PAGE_SIZE = 50;
 export const GUIDES_PER_PAGE = 60;
 
 export const LEGAL_OWNER = {
-  name: "CARLOS LINGAN BORJA",
+  name: "CARLOS EDEN LINGAN BORJA",
   address: "Lima, Peru",
   email: "info@charlielingan.com",
 };

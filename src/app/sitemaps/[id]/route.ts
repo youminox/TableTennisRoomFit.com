@@ -33,6 +33,7 @@ export async function GET(
       ["/planner/", "0.95"],
       ["/guides/", "0.90"],
       ["/about/", "0.70"],
+      ["/carlos-eden-lingan-borja/", "0.70"],
       ["/affiliate-disclosure/", "0.50"],
       ["/privacy-policy/", "0.40"],
       ["/terms-of-service/", "0.40"],
