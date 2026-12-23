@@ -35,9 +35,8 @@ export default function AffiliateDisclosurePage() {
         <p>
           When you click a product button or comparison link on {SITE_DOMAIN} and complete a
           qualifying purchase on Amazon, we may receive a small referral commission at{" "}
-          <strong>zero extra cost to you</strong>. All outbound affiliate links are marked with{" "}
-          <code>rel=&quot;nofollow sponsored&quot;</code> in strict compliance with Google Search
-          Essentials and FTC endorsement guidelines.
+          <strong>zero extra cost to you</strong>. All outbound affiliate links are clearly
+          disclosed in strict compliance with FTC endorsement guidelines.
         </p>
 
         <p>
